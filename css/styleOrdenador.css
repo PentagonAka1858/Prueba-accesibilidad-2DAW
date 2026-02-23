@@ -10,7 +10,6 @@
     --rositabebe:#fab6d7;
 }
 
-/* ✅ 2.4.1 Skip link */
 .skip-link {
     position: absolute;
     top: -3rem;
@@ -29,7 +28,6 @@
     top: 0;
 }
 
-/* ✅ 1.3.1 Clase para títulos visualmente ocultos pero accesibles por lector de pantalla */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -52,7 +50,6 @@
 body {
     font-family: 'Arial', sans-serif;
     line-height: 1.6;
-    /* ✅ 1.4.4: rem en lugar de px */
     font-size: 1rem;
     color: #1d3c21;
     background-color: var(--verdeClaro);
@@ -147,7 +144,6 @@ main {
     border: 3px solid #f1f1f15d;
     width: 80%;
     padding: 1.25rem;
-    /* ✅ 1.4.4: rem en lugar de px */
     font-size: 1.2rem;
     font-style: italic;
     border-radius: 0.75rem;
@@ -185,7 +181,6 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* ✅ 1.4.4: rem */
     font-size: 1rem;
     position: relative;
     overflow: hidden;
@@ -215,7 +210,6 @@ main {
 #habilidades::before     { background-image: url('../image/nsquesocial.jpg'); }
 #gestion-becas::before   { background-image: url('../image/beca.png'); }
 
-/* ✅ 1.4.1: texto siempre visible con sombra de texto para legibilidad */
 .informacion.circulo p {
     z-index: 1;
     margin-top: 0.5rem;
@@ -225,7 +219,6 @@ main {
     transition: color 0.3s ease;
 }
 
-/* ✅ 2.1.1: :focus con mismo efecto que :hover */
 .informacion.circulo:hover p,
 .informacion.circulo:focus p {
     color: #000000;
@@ -242,7 +235,6 @@ main {
 .informacion.circulo:focus {
     transform: scale(1.1);
     background-color: var(--rositabebe);
-    /* ✅ 2.4.3: indicador de foco visible */
     outline: 3px solid var(--verdeOscuro);
     outline-offset: 3px;
 }
@@ -303,7 +295,6 @@ main {
     transition: right 0.3s ease;
 }
 
-/* ✅ 2.1.1 / 2.4.3: :focus activa el mismo efecto que :hover en las tarjetas de equipo */
 .integrante:hover .imagen img#macarena,
 .integrante:focus .imagen img#macarena {
     translate: -160px -25px;
@@ -327,13 +318,11 @@ main {
     right: 0;
 }
 
-/* ✅ 2.4.3: indicador de foco visible en tarjetas */
 .integrante:focus {
     outline: 3px solid var(--verdeOscuro);
     outline-offset: 3px;
 }
 
-/* ✅ 2.4.6 / 1.3.1: h3 en lugar de h1 dentro de .info */
 .integrante .info h3 {
     margin: 0;
     font-size: 1.25rem;
@@ -362,7 +351,6 @@ main {
     animation: fadeIn 1.7s ease-out;
 }
 
-/* ✅ 1.3.1: espaciado de h2 dentro de secciones */
 .quehacemos h2,
 .aulaburbujas h2,
 .experiencias h2 {
@@ -386,7 +374,6 @@ main {
     animation: fadeIn 1.9s ease-out;
 }
 
-/* ✅ 2.4.6: h3 dentro de .circulo */
 .circulo h3 {
     margin-bottom: 0.5rem;
 }
@@ -428,7 +415,6 @@ main {
     border-radius: 50%;
 }
 
-/* ✅ 2.4.3: foco visible en enlaces colaboradores */
 .colaborador a:focus {
     outline: 3px solid var(--verdeOscuro);
     outline-offset: 3px;
@@ -457,10 +443,8 @@ main {
     transition: transform 0.3s ease;
 }
 
-/* ✅ 2.4.6: h3 en preguntas frecuentes */
 .preguntasfrecuentes .pregunta h3 {
     cursor: pointer;
-    /* ✅ 1.4.4: rem */
     font-size: 1.4rem;
 }
 
@@ -483,7 +467,6 @@ summary:before {
     color: var(--verdeOscuro);
     margin-right: 1%;
     margin-bottom: -15px;
-    /* ✅ 1.4.4: rem */
     font-size: 1.3rem;
     content: "⮶";
     display: flex;
@@ -496,7 +479,6 @@ details[open] summary:before {
     content: "⮳";
 }
 
-/* ✅ 2.4.3: foco visible en summary/details */
 summary:focus {
     outline: 3px solid var(--verdeOscuro);
     outline-offset: 2px;
@@ -585,7 +567,6 @@ footer .contacto .logoFacebook:hover {
     transform: scale(1.1);
 }
 
-/* ✅ 2.4.3: foco visible en redes sociales */
 footer .contacto a:focus {
     outline: 3px solid #ffffff;
     outline-offset: 3px;
@@ -609,9 +590,7 @@ footer .contacto a:focus {
     box-shadow: 0px 12px 20px rgba(0,0,0,0.3);
 }
 
-/* ✅ 2.4.6: h2 en horarios */
 .horarios h2 {
-    /* ✅ 1.4.4: rem */
     font-size: 1.5rem;
     font-weight: bold;
     color: #4a7f60;
@@ -620,7 +599,6 @@ footer .contacto a:focus {
 }
 
 .horarios p {
-    /* ✅ 1.4.4: rem */
     font-size: 1.125rem;
     line-height: 1.6;
     margin: 5px 0;

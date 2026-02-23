@@ -10,7 +10,6 @@
     --rositabebe: #fab6d7;
 }
 
-/* ✅ 2.4.1 Skip link */
 .skip-link {
     position: absolute;
     top: -3rem;
@@ -29,7 +28,6 @@
     top: 0;
 }
 
-/* ✅ 1.3.1 Clase para títulos visualmente ocultos pero accesibles */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -52,7 +50,6 @@
 body {
     font-family: 'Arial', sans-serif;
     line-height: 1.6;
-    /* ✅ 1.4.4: rem base */
     font-size: 1rem;
     color: #1d3c21;
     background-color: var(--verdeClaro);
@@ -141,7 +138,6 @@ main {
     border: 3px solid #f1f1f15d;
     width: 90%;
     padding: 0.625rem;
-    /* ✅ 1.4.4: rem */
     font-size: 1rem;
     font-style: italic;
     border-radius: 0.75rem;
@@ -179,13 +175,11 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* ✅ 1.4.4: rem */
     font-size: 0.8rem;
     cursor: pointer;
     transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-/* ✅ 1.4.1: texto siempre visible */
 .informacion.circulo p {
     z-index: 1;
     color: var(--verdeOscuro);
@@ -197,7 +191,6 @@ main {
     color:black;
 }
 
-/* ✅ 2.1.1: :focus igual que :hover */
 .informacion.circulo:hover,
 .informacion.circulo:focus {
     transform: scale(1.1);
@@ -261,22 +254,18 @@ main {
     transition: right 0.3s ease;
 }
 
-/* ✅ 2.1.1: :focus igual que :hover */
 .integrante:hover .info,
 .integrante:focus .info {
     right: 0;
 }
 
-/* ✅ 2.4.3: foco visible */
 .integrante:focus {
     outline: 3px solid var(--verdeOscuro);
     outline-offset: 3px;
 }
 
-/* ✅ 2.4.6: h3 en lugar de h1/h2 */
 .integrante .info h3 {
     margin: 0;
-    /* ✅ 1.4.4: rem */
     font-size: 1.125rem;
     font-weight: bold;
     color: white;
@@ -284,7 +273,6 @@ main {
 
 .integrante .info p {
     margin-top: 5px;
-    /* ✅ 1.4.4: rem */
     font-size: 0.875rem;
     font-weight: normal;
     opacity: 0.8;
@@ -350,7 +338,6 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    /* ✅ 1.4.4: rem */
     font-size: 0.8rem;
     transition: transform 0.3s ease;
     overflow: hidden;
@@ -366,7 +353,6 @@ main {
     border-radius: 50%;
 }
 
-/* ✅ 2.4.3: foco visible en colaboradores */
 .colaborador a:focus {
     outline: 3px solid var(--verdeOscuro);
     outline-offset: 3px;
@@ -394,10 +380,8 @@ main {
     transition: transform 0.3s ease;
 }
 
-/* ✅ 2.4.6: h3 en preguntas */
 .pregunta h3 {
     cursor: pointer;
-    /* ✅ 1.4.4: rem */
     font-size: 1.2rem;
 }
 
@@ -420,7 +404,6 @@ summary:before {
     color: var(--verdeOscuro);
     margin-right: 1%;
     margin-bottom: -15px;
-    /* ✅ 1.4.4: rem */
     font-size: 1.3rem;
     content: "⮶";
     display: flex;
@@ -433,7 +416,6 @@ details[open] summary:before {
     content: "⮳";
 }
 
-/* ✅ 2.4.3: foco visible en summary */
 summary:focus {
     outline: 3px solid var(--verdeOscuro);
     outline-offset: 2px;
@@ -498,7 +480,6 @@ footer .logoEquipo {
 footer .contacto .logoInstagram,
 footer .contacto .logoYoutube,
 footer .contacto .logoFacebook {
-    /* ✅ 1.4.4: rem */
     width: 2.5rem;
     height: auto;
     transition: transform 0.3s ease;
@@ -510,14 +491,12 @@ footer .contacto .logoFacebook:hover {
     transform: scale(1.1);
 }
 
-/* ✅ 2.4.3: foco visible en redes sociales */
 footer .contacto a:focus {
     outline: 3px solid #ffffff;
     outline-offset: 3px;
     border-radius: 4px;
 }
 
-/* ✅ 2.4.6: h2 en horarios */
 .horarios {
     background: linear-gradient(135deg, #f8bbd0, #fab6d7);
     color: #ffffff;
@@ -536,7 +515,6 @@ footer .contacto a:focus {
 }
 
 .horarios h2 {
-    /* ✅ 1.4.4: rem */
     font-size: 1.25rem;
     font-weight: bold;
     color: #4a7f60;
@@ -545,7 +523,6 @@ footer .contacto a:focus {
 }
 
 .horarios p {
-    /* ✅ 1.4.4: rem */
     font-size: 1rem;
     line-height: 1.6;
     margin: 5px 0;
