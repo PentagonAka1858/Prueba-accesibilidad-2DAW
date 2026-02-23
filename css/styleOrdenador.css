@@ -1,0 +1,659 @@
+/* Variables */
+:root{
+    --rosa: #f8bbd0;
+    --rosa2: #f0bdc4;
+    --verde: #0d7901;
+    --verdeClaro: #c9ffc43e;
+    --verdeOscuro: #015000;
+    --negro: #012140;
+    --verdefooter: #4a7f60;
+    --rositabebe:#fab6d7;
+}
+
+/* ✅ 2.4.1 Skip link */
+.skip-link {
+    position: absolute;
+    top: -3rem;
+    left: 0;
+    background: #000000;
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    z-index: 9999;
+    font-size: 1rem;
+    font-family: 'Arial', sans-serif;
+    text-decoration: none;
+    border-radius: 0 0 4px 0;
+    transition: top 0.2s;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* ✅ 1.3.1 Clase para títulos visualmente ocultos pero accesibles por lector de pantalla */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    /* ✅ 1.4.4: rem en lugar de px */
+    font-size: 1rem;
+    color: #1d3c21;
+    background-color: var(--verdeClaro);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    font-weight: bold;
+    color: #880e4f;
+}
+
+a {
+    text-decoration: none;
+    color: #ec407a;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #d81b60;
+}
+
+img.logoPrincipal{
+    max-width: 12%;
+    width: auto;
+    min-width: 15%;
+}
+
+img.logo {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.5rem;
+}
+
+div > .imagenPrincipal {
+    width: inherit;
+    height: inherit;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Layout */
+header {
+    background-color: var(--verde);
+    color: white;
+    text-align: center;
+    padding: 0;
+    animation: fadeIn 1s ease-out;
+}
+
+main {
+    padding: 2rem 1rem;
+    display: grid;
+    gap: 2rem;
+}
+
+/* Secciones */
+.inicio {
+    height: 75vh;
+    width: 75vw;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    background-image: url("../image/imagenPrincipal.png");
+    background-position: center;
+    background-size: cover;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
+    animation: fadeIn 1s ease-out;
+}
+
+.textoPrincipal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    margin: auto;
+    background-color: #ffc4f5ad;
+    color: var(--verdeOscuro);
+    border: 3px solid #f1f1f15d;
+    width: 80%;
+    padding: 1.25rem;
+    /* ✅ 1.4.4: rem en lugar de px */
+    font-size: 1.2rem;
+    font-style: italic;
+    border-radius: 0.75rem;
+}
+
+.textoPrincipal > p {
+    margin: 0 10%;
+    font-weight: bold;
+    text-shadow: 1px 1px 5px white;
+}
+
+.textoPrincipal > p + p {
+    color: var(--verde);
+    margin: 2% 10% 0 10%;
+    text-decoration: underline var(--verde) wavy 2px;
+}
+
+/*======= CÍRCULOS DE SERVICIOS ==========*/
+.ramas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.informacion.circulo {
+    background-color: #ffffff;
+    border: 2px solid var(--verde);
+    border-radius: 50%;
+    padding: 1.5rem;
+    text-align: center;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* ✅ 1.4.4: rem */
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.informacion.circulo::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 1;
+    transition: opacity 0.3s ease, filter 0.3s ease;
+    filter: blur(0);
+}
+
+#psicologia::before      { background-image: url('../image/psicologia.jpg'); }
+#audicion-lenguaje::before { background-image: url('../image/lenguaje.jpg'); }
+#estimulacion-temp::before { background-image: url('../image/estimulacion.jpg'); }
+#habilidades::before     { background-image: url('../image/nsquesocial.jpg'); }
+#gestion-becas::before   { background-image: url('../image/beca.png'); }
+
+/* ✅ 1.4.1: texto siempre visible con sombra de texto para legibilidad */
+.informacion.circulo p {
+    z-index: 1;
+    margin-top: 0.5rem;
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(0,0,0,0.85);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+/* ✅ 2.1.1: :focus con mismo efecto que :hover */
+.informacion.circulo:hover p,
+.informacion.circulo:focus p {
+    color: #000000;
+    text-shadow: none;
+}
+
+.informacion.circulo:hover::before,
+.informacion.circulo:focus::before {
+    opacity: 0.2;
+    filter: blur(5px);
+}
+
+.informacion.circulo:hover,
+.informacion.circulo:focus {
+    transform: scale(1.1);
+    background-color: var(--rositabebe);
+    /* ✅ 2.4.3: indicador de foco visible */
+    outline: 3px solid var(--verdeOscuro);
+    outline-offset: 3px;
+}
+
+/*=========== EQUIPO =========*/
+.team h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.875rem;
+    margin-top: -1.875rem;
+}
+
+.equipo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    justify-content: center;
+    padding: 1rem;
+    margin-top: -1.875rem;
+}
+
+.integrante {
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    width: 300px;
+    height: 300px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    transition: transform 0.3s ease, width 0.5s ease;
+    cursor: pointer;
+}
+
+.integrante .imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: translate 0.5s ease, transform 0.5s ease;
+}
+
+.integrante .info {
+    position: absolute;
+    right: -100%;
+    width: 50%;
+    height: 100%;
+    background-color: #34a853;
+    color: white;
+    padding: 1.25rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    transition: right 0.3s ease;
+}
+
+/* ✅ 2.1.1 / 2.4.3: :focus activa el mismo efecto que :hover en las tarjetas de equipo */
+.integrante:hover .imagen img#macarena,
+.integrante:focus .imagen img#macarena {
+    translate: -160px -25px;
+    transform: scale(0.8);
+}
+
+.integrante:hover .imagen img:not(#macarena, #Luis),
+.integrante:focus .imagen img:not(#macarena, #Luis) {
+    translate: -160px 50px;
+    transform: scale(0.7);
+}
+
+.integrante:hover .imagen img#Luis,
+.integrante:focus .imagen img#Luis {
+    transform: scale(1.1);
+    translate: 0px 10px;
+}
+
+.integrante:hover .info,
+.integrante:focus .info {
+    right: 0;
+}
+
+/* ✅ 2.4.3: indicador de foco visible en tarjetas */
+.integrante:focus {
+    outline: 3px solid var(--verdeOscuro);
+    outline-offset: 3px;
+}
+
+/* ✅ 2.4.6 / 1.3.1: h3 en lugar de h1 dentro de .info */
+.integrante .info h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: white;
+}
+
+.integrante .info p {
+    margin-top: 5px;
+    font-size: 1rem;
+    font-weight: normal;
+    opacity: 0.8;
+    color: white;
+}
+
+.integrante:hover,
+.integrante:focus {
+    width: 650px;
+}
+
+.quehacemos, .aulaburbujas, .experiencias {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
+    animation: fadeIn 1.7s ease-out;
+}
+
+/* ✅ 1.3.1: espaciado de h2 dentro de secciones */
+.quehacemos h2,
+.aulaburbujas h2,
+.experiencias h2 {
+    margin-bottom: 1rem;
+}
+
+.quehacemos p + p,
+.aulaburbujas p + p {
+    margin-top: 0.75rem;
+}
+
+.experiencias ul {
+    margin-left: 1.875rem;
+}
+
+.circulo {
+    background-color: #fce4ec;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin: 1rem 0;
+    animation: fadeIn 1.9s ease-out;
+}
+
+/* ✅ 2.4.6: h3 dentro de .circulo */
+.circulo h3 {
+    margin-bottom: 0.5rem;
+}
+
+.colabList-titulo {
+    display: flex;
+    justify-content: center;
+    margin: 0.9375rem;
+}
+
+.colaboradores {
+    display: flex;
+    justify-content: space-around;
+}
+
+.colaborador {
+    background-color: #ffffff;
+    border: 2px solid #ec407a;
+    border-radius: 50%;
+    padding: 1.5rem;
+    text-align: center;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    overflow: hidden;
+}
+
+.colaborador:hover {
+    transform: scale(1.1);
+}
+
+.colaborador img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+}
+
+/* ✅ 2.4.3: foco visible en enlaces colaboradores */
+.colaborador a:focus {
+    outline: 3px solid var(--verdeOscuro);
+    outline-offset: 3px;
+    border-radius: 50%;
+}
+
+.ubicacion {
+    padding-left: 3vw;
+    text-align: center;
+    animation: fadeIn 2s ease-out;
+}
+
+/* =========== FOOTER =========== */
+.preguntasfrecuentes > h2 {
+    color: white;
+    text-decoration: underline var(--rosa);
+    margin-bottom: 1rem;
+}
+
+.preguntasfrecuentes .pregunta {
+    background-color: #f9f9f9;
+    margin: 1rem 0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+/* ✅ 2.4.6: h3 en preguntas frecuentes */
+.preguntasfrecuentes .pregunta h3 {
+    cursor: pointer;
+    /* ✅ 1.4.4: rem */
+    font-size: 1.4rem;
+}
+
+.pregunta p {
+    color: var(--verdeOscuro);
+    margin-top: 0.5rem;
+}
+
+.preguntasfrecuentes .pregunta:hover {
+    transform: scale(1.05);
+    background-color: #ffd3ed;
+}
+
+summary {
+    display: flex;
+    justify-content: center;
+}
+
+summary:before {
+    color: var(--verdeOscuro);
+    margin-right: 1%;
+    margin-bottom: -15px;
+    /* ✅ 1.4.4: rem */
+    font-size: 1.3rem;
+    content: "⮶";
+    display: flex;
+    text-align: center;
+    align-items: center;
+}
+
+details[open] summary:before {
+    font-size: 1.3rem;
+    content: "⮳";
+}
+
+/* ✅ 2.4.3: foco visible en summary/details */
+summary:focus {
+    outline: 3px solid var(--verdeOscuro);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+details summary {
+    cursor: pointer;
+    transition: margin 0.3s ease;
+}
+
+details[open] summary {
+    margin-bottom: 10px;
+}
+
+details[open] summary ~ * {
+    animation: sweep .5s ease-in-out;
+}
+
+@keyframes sweep {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+footer {
+    background-color: var(--verdefooter);
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    display: grid;
+    gap: 1rem;
+    animation: fadeIn 2.5s ease-out;
+}
+
+footer .contacto {
+    max-width: 160px;
+}
+
+footer .contacto a {
+    display: inline-block;
+    text-align: center;
+}
+
+footer .informacion {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+footer .infoUbicacion {
+    padding-left: 4vw;
+}
+
+footer .logoEquipo {
+    height: 20vh;
+}
+
+footer .contacto .logoInstagram,
+footer .contacto .logoYoutube {
+    width: 55px;
+    height: 45px;
+    transition: transform 0.3s ease;
+}
+
+footer .contacto .logoFacebook {
+    width: 50px;
+    height: 40px;
+    margin-bottom: 3px;
+    transition: transform 0.3s ease;
+}
+
+footer .contacto .logoInstagram:hover,
+footer .contacto .logoYoutube:hover,
+footer .contacto .logoFacebook:hover {
+    transform: scale(1.1);
+}
+
+/* ✅ 2.4.3: foco visible en redes sociales */
+footer .contacto a:focus {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.horarios {
+    background: linear-gradient(135deg, #f8bbd0, #fab6d7);
+    color: #ffffff;
+    padding: 1.25rem;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0px 8px 12px rgba(0,0,0,0.2);
+    max-width: 350px;
+    font-family: 'Arial', sans-serif;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.horarios:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 12px 20px rgba(0,0,0,0.3);
+}
+
+/* ✅ 2.4.6: h2 en horarios */
+.horarios h2 {
+    /* ✅ 1.4.4: rem */
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4a7f60;
+    margin-bottom: 0.9375rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.horarios p {
+    /* ✅ 1.4.4: rem */
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin: 5px 0;
+    color: #4a7f60;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .ramas {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #informacion.circulo {
+        width: 120px;
+        height: 120px;
+        font-size: 0.9rem;
+    }
+
+    footer .contacto {
+        max-width: 110px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    footer .contacto a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .integrante {
+        width: 100%;
+        height: 200px;
+        border-radius: 0.75rem;
+    }
+
+    .integrante img {
+        border-radius: 0.75rem 0 0 0.75rem;
+    }
+
+    .integrante:hover,
+    .integrante:focus {
+        width: 100%;
+    }
+
+    .integrante:hover .texto,
+    .integrante:focus .texto {
+        left: 200px;
+    }
+}
