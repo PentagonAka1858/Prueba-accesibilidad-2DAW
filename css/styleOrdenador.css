@@ -627,6 +627,16 @@ footer .contacto a:focus {
     color: #4a7f60;
 }
 
+#titulo-quienes {
+    background-color: #ffffff;
+    color: #880e4f;
+}
+
+.quehacemos > div > p:nth-child(2) {
+    background-color: #ffffff;
+    color: #27452b;
+}
+
 /* Responsividad */
 @media (max-width: 768px) {
     .ramas {
